@@ -20,6 +20,12 @@
 | `user_id`         | integer       | not null, indexed, foreign key |
 | `folder_id`       | integer       | not null, indexed, foreign key |
 | `title`           | string        | not null                       |
+| `description`     | string        |                                |
+| `public`          | boolean       | not null                       |
+| `width`           | float         | not null                       |
+| `height`          | float         | not null                       |
+| `created_at`      | datetime      | not null                       |
+| `updated_at`      | datetime      | not null                       |
 
 `elements`
 | column name       | datatype      | details                        |
@@ -30,13 +36,18 @@
 | `elementable_type`| string        | not null, indexed              |
 | `pos_x`           | float         | not null                       |
 | `pos_y`           | float         | not null                       |
+| `z_index`         | integer       | not null                       |
+| `created_at`      | datetime      | not null                       |
+| `updated_at`      | datetime      | not null                       |
 
 `shapes`
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key          |
+| `type`            | string        | not null                       |
 | `width`           | float         | not null                       |
 | `height`          | float         | not null                       |
+| `color`           | string        |                                |
 
 `text`
 | column name       | datatype      | details                        |
@@ -45,6 +56,7 @@
 | `font_family`     | string        |                                |
 | `font_size`       | integer       | not null                       |
 | `font_weight`     | integer       | not null                       |
+| `color`           | string        |                                |
 
 `stock_photos`
 | column name       | datatype      | details                        |
@@ -62,15 +74,22 @@
 | `id`              | integer       | not null, primary key          |
 | `owner_id`        | integer       | not null, indexed, foreign key |
 | `name`            | string        | not null, indexed              |
+| `public`          | boolean       | not null                       |
+| `created_at`      | datetime      | not null                       |
+| `updated_at`      | datetime      | not null                       |
 
-
-`templates`
+`tags`
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key          |
-| `creator_id`      | integer       | not null, indexed, foreign key |
-| `title`           | string        | not null                       |
-| `description`     | string        | not null                       |
+| `name`            | string        | not null, indexed, unique      |
+
+`design_tags`
+| column name       | datatype      | details                        |
+| ------------- |:-------------:| -----:|
+| `id`              | integer       | not null, primary key          |
+| `design_id`       | integer       | not null, indexed, foreign key |
+| `tag_id`          | integer       | not null, indexed, foreign key |
 
 `likes`
 | column name       | datatype      | details                        |
@@ -79,3 +98,8 @@
 | `user_id`         | integer       | not null, indexed, foreign key |
 | `likeable_id`     | integer       | not null, indexed, foreign key |
 | `likeable_type`   | string        | not null, indexed              |
+| `created_at`      | datetime      | not null                       |
+| `updated_at`      | datetime      | not null                       |
+
+## TBD
+undo history, crop images 
