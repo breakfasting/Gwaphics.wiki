@@ -1,6 +1,6 @@
 Welcome to the Graphix wiki!
 
-[Live Demo](https://www.heroku.com/)
+[Live Demo (placeholder)](https://www.heroku.com/)
 
 # Design Documents
 * [Schema](https://github.com/breakfasting/Graphix/wiki/Schema)
