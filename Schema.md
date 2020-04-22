@@ -19,6 +19,7 @@
 | `folder_id`       | integer       | not null, indexed, foreign key |
 | `title`           | string        | not null                       |
 | `description`     | string        |                                |
+| `thumbnail_id`    | integer       | not null, indexed, foreign key |
 | `public`          | boolean       | not null                       |
 | `width`           | float         | not null                       |
 | `height`          | float         | not null                       |
@@ -26,6 +27,7 @@
 | `updated_at`      | datetime      | not null                       |
 
 * index on `[title, user_id], unique: true`
+* `thumbnail_id` references `uploaded_images`
 
 ## `elements`
 | column name       | datatype      | details                        |
@@ -37,7 +39,7 @@
 | `pos_x`           | float         | not null                       |
 | `pos_y`           | float         | not null                       |
 | `z_index`         | integer       | not null                       |
-| `transparency`         | integer       | not null                       |
+| `transparency`    | integer       | not null                       |
 | `created_at`      | datetime      | not null                       |
 | `updated_at`      | datetime      | not null                       |
 
