@@ -1,4 +1,6 @@
-`users`
+# Database Schema
+
+## `users`
 | column name       | datatype      | details                   |
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key     |
@@ -13,7 +15,7 @@
 - index on `email`
 - index on `session_token`
 
-`designs`
+## `designs`
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key          |
@@ -27,7 +29,7 @@
 | `created_at`      | datetime      | not null                       |
 | `updated_at`      | datetime      | not null                       |
 
-`elements`
+## `elements`
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key          |
@@ -40,7 +42,14 @@
 | `created_at`      | datetime      | not null                       |
 | `updated_at`      | datetime      | not null                       |
 
-`shapes`
+## `backgrounds`
+| column name       | datatype      | details                        |
+| ------------- |:-------------:| -----:|
+| `id`              | integer       | not null, primary key          |
+| `bgable_id`       | integer       | not null, indexed, foreign key |
+| `bgable_type`     | string        | not null, indexed              |
+
+## `shapes`
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key          |
@@ -49,7 +58,7 @@
 | `height`          | float         | not null                       |
 | `color`           | string        |                                |
 
-`text`
+## `text`
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key          |
@@ -58,40 +67,64 @@
 | `font_weight`     | integer       | not null                       |
 | `color`           | string        |                                |
 
-`stock_photos`
+## `images`
+| column name       | datatype      | details                        |
+| ------------- |:-------------:| -----:|
+| `id`              | integer       | not null, primary key          |
+| `imageable_id`    | integer       | not null, indexed, foreign key |
+| `imageable_type`  | string        | not null, indexed              |
+| `width`           | float         | not null                       |
+| `height`          | float         | not null                       |
+| `crop_top`        | float         |                                |
+| `crop_bottom`     | float         |                                |
+| `crop_left`       | float         |                                |
+| `crop_right`      | float         |                                |
+
+## `stockphotos`
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key          |
 | `title`           | string        | not null, indexed              |
+| `description`     | string        |                                |
 | `url`             | string        | not null                       |
 | `width`           | float         | not null                       |
 | `height`          | float         | not null                       |
 
+## `uploaded_images`
+| column name       | datatype      | details                        |
+| ------------- |:-------------:| -----:|
+| `id`              | integer       | not null, primary key          |
+| `title`           | string        | not null, indexed              |
+| `uploader_id`     | integer       | not null, indexed, foreign key |
+| `url`             | string        | not null                       |
+| `width`           | float         | not null                       |
+| `height`          | float         | not null                       |
+| `created_at`      | datetime      | not null                       |
+| `updated_at`      | datetime      | not null                       |
 
-`folders`
+## `folders`
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key          |
 | `owner_id`        | integer       | not null, indexed, foreign key |
 | `name`            | string        | not null, indexed              |
-| `public`          | boolean       | not null                       |
 | `created_at`      | datetime      | not null                       |
 | `updated_at`      | datetime      | not null                       |
 
-`tags`
+## `tags`
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key          |
 | `name`            | string        | not null, indexed, unique      |
 
-`design_tags`
+## `design_tags`
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key          |
 | `design_id`       | integer       | not null, indexed, foreign key |
 | `tag_id`          | integer       | not null, indexed, foreign key |
 
-`likes`
+## `likes`
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key          |
@@ -102,4 +135,4 @@
 | `updated_at`      | datetime      | not null                       |
 
 ## TBD
-undo history, crop images 
+undo history(should be in front end?), crop images 
