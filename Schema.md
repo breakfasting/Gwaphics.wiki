@@ -11,10 +11,6 @@
 | `created_at`      | datetime      | not null                  |
 | `updated_at`      | datetime      | not null                  |
 
-- index on `username`
-- index on `email`
-- index on `session_token`
-
 ## `designs`
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
@@ -29,6 +25,8 @@
 | `created_at`      | datetime      | not null                       |
 | `updated_at`      | datetime      | not null                       |
 
+* index on `[title, user_id], unique: true`
+
 ## `elements`
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
@@ -39,8 +37,11 @@
 | `pos_x`           | float         | not null                       |
 | `pos_y`           | float         | not null                       |
 | `z_index`         | integer       | not null                       |
+| `transparency`         | integer       | not null                       |
 | `created_at`      | datetime      | not null                       |
 | `updated_at`      | datetime      | not null                       |
+
+* `elements` will reference `backgrounds`, `shapes`, `text` and `images` via `elementable_id` and `elementable_type`
 
 ## `backgrounds`
 | column name       | datatype      | details                        |
@@ -48,6 +49,8 @@
 | `id`              | integer       | not null, primary key          |
 | `bgable_id`       | integer       | not null, indexed, foreign key |
 | `bgable_type`     | string        | not null, indexed              |
+
+* `backgrounds` will reference both `images` and `shapes` via `bgable_id` and `bgable_type`
 
 ## `shapes`
 | column name       | datatype      | details                        |
@@ -80,6 +83,8 @@
 | `crop_left`       | float         |                                |
 | `crop_right`      | float         |                                |
 
+* `images` will reference both `stock_photos` and `uploaded_images` via `imageable_id` and `imageable_type`
+
 ## `stockphotos`
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
@@ -102,6 +107,9 @@
 | `created_at`      | datetime      | not null                       |
 | `updated_at`      | datetime      | not null                       |
 
+* `uploader_id` references `users`
+* index on `[title, uploader_id], unique: true`
+
 ## `folders`
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
@@ -110,6 +118,8 @@
 | `name`            | string        | not null, indexed              |
 | `created_at`      | datetime      | not null                       |
 | `updated_at`      | datetime      | not null                       |
+
+* `owner_id` references `users`
 
 ## `tags`
 | column name       | datatype      | details                        |
@@ -124,6 +134,8 @@
 | `design_id`       | integer       | not null, indexed, foreign key |
 | `tag_id`          | integer       | not null, indexed, foreign key |
 
+* index on `[design_id, tag_id], unique: true`
+
 ## `likes`
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
@@ -133,6 +145,9 @@
 | `likeable_type`   | string        | not null, indexed              |
 | `created_at`      | datetime      | not null                       |
 | `updated_at`      | datetime      | not null                       |
+
+* `likes` will reference both `stock_photos` and `designs` via `likeable_id` and `likeable_type`
+* index on `[user_id, likeable_id, likeable_type], unique: true`
 
 ## TBD
 undo history(should be in front end?), crop images 
