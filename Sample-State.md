@@ -1,7 +1,7 @@
 ```js
 {
-	entities: {
-		users: {
+    entities: {
+        users: {
             1: {
                 id: 1,
                 username: 'wayne',
@@ -19,7 +19,7 @@
                 uploadedImages: [2, 3]
             },
         },
-		designs: {
+        designs: {
             1: {
                 id: 1,
                 userId: 1,
@@ -60,7 +60,7 @@
                 tags: []
             }
         },
-		elements: {
+        elements: {
 
         },
         backgrounds: {},
@@ -73,18 +73,17 @@
         tags: {},
         designTags: {},
         likes: {}
-	},
-	session: {
-		currentUser: 1
-	},
-	ui: {
-		UILoading: false
-	},
-	errors: {
-		userErrors: [],
-		sessionErrors: [],
-		postErrors: []
-	}
+    },
+    session: {
+        currentUser: 1
+    },
+    ui: {
+        UILoading: false
+    },
+    errors: {
+        userErrors: [],
+        sessionErrors: [],
+        postErrors: []
+    }
 }
 ```
-
