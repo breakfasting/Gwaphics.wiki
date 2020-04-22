@@ -31,7 +31,7 @@
                 width: 3150,
                 height: 4200,
                 elements: [],
-                tags: []
+                tags: [1, 4]
             }
             2: {
                 id: 2,
@@ -44,7 +44,7 @@
                 width: 1050,
                 height: 600,
                 elements: [],
-                tags: []
+                tags: [2]
             }
             3: {
                 id: 3,
@@ -57,7 +57,7 @@
                 width: 820,
                 height: 312,
                 elements: [],
-                tags: []
+                tags: [3]
             }
         },
         elements: {
@@ -69,9 +69,54 @@
         images: {},
         stockphotos: {},
         uploadedImages: {},
-        folders: {},
-        tags: {},
-        designTags: {},
+        folders: {
+            1: {
+                id: 1,
+                ownerId: 1,
+                name: 'myDrafts'
+            }
+            2: {
+                id: 2,
+                ownerId: 2,
+                name: 'Facebook stuff'
+            }
+        },
+        tags: {
+            1: {
+                id: 1,
+                name: 'Poster'
+            },
+            2: {
+                id: 2,
+                name: 'Business Card'
+            },
+            3: {
+                id: 3,
+                name: 'Facebook Cover'
+            },
+            4: {
+                id: 4,
+                name: 'Graduation Poster'
+            }
+        },
+        designTags: {
+            1: {
+                designId: 1,
+                tagId: 1
+            },
+            2: {
+                designId: 1,
+                tagId: 4
+            },
+            3: {
+                designId: 2,
+                tagId: 2
+            },
+            4: {
+                designId: 3,
+                tagId: 3
+            }
+        },
         likes: {}
     },
     session: {
@@ -87,3 +132,4 @@
     }
 }
 ```
+
