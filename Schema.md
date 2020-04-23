@@ -24,10 +24,13 @@
 | `public`          | boolean       | not null                       |
 | `width`           | float         | not null                       |
 | `height`          | float         | not null                       |
+| `bgable_id`       | integer       | not null, indexed, foreign key |
+| `bgable_type`     | string        | not null, indexed              |
 | `created_at`      | datetime      | not null                       |
 | `updated_at`      | datetime      | not null                       |
 
 * index on `[title, user_id], unique: true`
+* `backgrounds` will reference both `images` and `shapes` via `bgable_id` and `bgable_type`
 * has one `thumbnail` association from `ActiveStorage`
 
 ## `elements`
@@ -43,11 +46,9 @@
 | `transparency`    | integer       | not null                       |
 | `created_at`      | datetime      | not null                       |
 | `updated_at`      | datetime      | not null                       |
-| `bgable_id`       | integer       | not null, indexed, foreign key |
-| `bgable_type`     | string        | not null, indexed              |
+
 
 * `elements` will reference `backgrounds`, `shapes`, `text` and `images` via `elementable_id` and `elementable_type`
-* `backgrounds` will reference both `images` and `shapes` via `bgable_id` and `bgable_type`
 
 ## `shapes`
 | column name       | datatype      | details                        |
