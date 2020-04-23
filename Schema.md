@@ -11,6 +11,8 @@
 | `created_at`      | datetime      | not null                  |
 | `updated_at`      | datetime      | not null                  |
 
+* has one `avatar` association from `ActiveStorage`
+
 ## `designs`
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
@@ -19,7 +21,6 @@
 | `folder_id`       | integer       | not null, indexed, foreign key |
 | `title`           | string        | not null                       |
 | `description`     | string        |                                |
-| `thumbnail_id`    | integer       | not null, indexed, foreign key |
 | `public`          | boolean       | not null                       |
 | `width`           | float         | not null                       |
 | `height`          | float         | not null                       |
@@ -27,7 +28,7 @@
 | `updated_at`      | datetime      | not null                       |
 
 * index on `[title, user_id], unique: true`
-* `thumbnail_id` references `uploaded_images`
+* has one `thumbnail` association from `ActiveStorage`
 
 ## `elements`
 | column name       | datatype      | details                        |
@@ -42,16 +43,10 @@
 | `transparency`    | integer       | not null                       |
 | `created_at`      | datetime      | not null                       |
 | `updated_at`      | datetime      | not null                       |
-
-* `elements` will reference `backgrounds`, `shapes`, `text` and `images` via `elementable_id` and `elementable_type`
-
-## `backgrounds`
-| column name       | datatype      | details                        |
-| ------------- |:-------------:| -----:|
-| `id`              | integer       | not null, primary key          |
 | `bgable_id`       | integer       | not null, indexed, foreign key |
 | `bgable_type`     | string        | not null, indexed              |
 
+* `elements` will reference `backgrounds`, `shapes`, `text` and `images` via `elementable_id` and `elementable_type`
 * `backgrounds` will reference both `images` and `shapes` via `bgable_id` and `bgable_type`
 
 ## `shapes`
@@ -63,6 +58,8 @@
 | `height`          | float         | not null                       |
 | `color`           | string        |                                |
 
+* has one `thumbnail` association from `ActiveStorage`
+
 ## `text`
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
@@ -71,6 +68,8 @@
 | `font_size`       | integer       | not null                       |
 | `font_weight`     | integer       | not null                       |
 | `color`           | string        |                                |
+
+* has one `thumbnail` association from `ActiveStorage`
 
 ## `images`
 | column name       | datatype      | details                        |
@@ -93,6 +92,7 @@
 | `id`              | integer       | not null, primary key          |
 | `title`           | string        | not null, indexed              |
 | `description`     | string        |                                |
+| `thumb_url`       | string        | not null                       |
 | `url`             | string        | not null                       |
 | `width`           | float         | not null                       |
 | `height`          | float         | not null                       |
@@ -103,7 +103,6 @@
 | `id`              | integer       | not null, primary key          |
 | `title`           | string        | not null, indexed              |
 | `uploader_id`     | integer       | not null, indexed, foreign key |
-| `url`             | string        | not null                       |
 | `width`           | float         | not null                       |
 | `height`          | float         | not null                       |
 | `created_at`      | datetime      | not null                       |
@@ -111,6 +110,8 @@
 
 * `uploader_id` references `users`
 * index on `[title, uploader_id], unique: true`
+* has one `image` association from `ActiveStorage`
+* has one `thumbnail` association from `ActiveStorage`
 
 ## `folders`
 | column name       | datatype      | details                        |
@@ -128,15 +129,18 @@
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key          |
 | `name`            | string        | not null, indexed, unique      |
+| `design`          | boolean       | not null                       |
 
-## `design_tags`
+## `tag_connections`
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key          |
-| `design_id`       | integer       | not null, indexed, foreign key |
 | `tag_id`          | integer       | not null, indexed, foreign key |
+| `taggable_id`     | integer       | not null, indexed, foreign key |
+| `taggable_type`   | string        | not null, indexed              |
 
-* index on `[design_id, tag_id], unique: true`
+* index on `[tag_id, taggable_id, taggable_type], unique: true`
+* `tag_connections` will reference both `designs` and `stockphotos` via `taggable_id` and `taggable_type`
 
 ## `likes`
 | column name       | datatype      | details                        |
@@ -152,4 +156,4 @@
 * index on `[user_id, likeable_id, likeable_type], unique: true`
 
 ## TBD
-undo history(should be in front end?), crop images 
+undo history(should be in front end?), how would I associate Active Storage
