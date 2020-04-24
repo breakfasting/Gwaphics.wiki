@@ -1,6 +1,8 @@
 # Database Schema
 
 ## `users`
+> User info for auth
+
 | column name       | datatype      | details                   |
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key     |
@@ -14,10 +16,13 @@
 * has one `avatar` association from `ActiveStorage`
 
 ## `designs`
+> Main CRUD feature, holding info of a single user design
+
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key          |
 | `user_id`         | integer       | not null, indexed, foreign key |
+| `creator_id`      | integer       | not null, indexed, foreign key |
 | `folder_id`       | integer       | not null, indexed, foreign key |
 | `title`           | string        | not null                       |
 | `description`     | string        |                                |
@@ -29,11 +34,16 @@
 | `created_at`      | datetime      | not null                       |
 | `updated_at`      | datetime      | not null                       |
 
+* `creator_id` references `users`
 * index on `[title, user_id], unique: true`
 * `backgrounds` will reference both `images` and `shapes` via `bgable_id` and `bgable_type`
 * has one `thumbnail` association from `ActiveStorage`
 
+---
+
 ## `elements`
+> Polymorphic joins table that associates designs and elements, with shared info about the object
+
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key          |
@@ -47,21 +57,34 @@
 | `created_at`      | datetime      | not null                       |
 | `updated_at`      | datetime      | not null                       |
 
-
 * `elements` will reference `backgrounds`, `shapes`, `text` and `images` via `elementable_id` and `elementable_type`
 
 ## `shapes`
+> More additional info of the element on your design that are shapes
+
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key          |
-| `type`            | string        | not null                       |
+| `template_id`     | integer       | not null, indexed, foreign key |
 | `width`           | float         | not null                       |
 | `height`          | float         | not null                       |
 | `color`           | string        |                                |
 
+* `template_id` references `shape_templates`
+
+## `shape_templates`
+> The circles, rectangles... all available shapes to choose from to add to your own design (Static, Not CRUD)
+
+| column name       | datatype      | details                        |
+| ------------- |:-------------:| -----:|
+| `id`              | integer       | not null, primary key          |
+| `type`            | string        | not null                       |
+
 * has one `thumbnail` association from `ActiveStorage`
 
 ## `text`
+> More additional info of the element on your design that are text
+
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key          |
@@ -70,9 +93,20 @@
 | `font_weight`     | integer       | not null                       |
 | `color`           | string        |                                |
 
+## `text_templates`
+> The available text templates(preset) provided to you
+
+| column name       | datatype      | details                        |
+| ------------- |:-------------:| -----:|
+| `id`              | integer       | not null, primary key          |
+| `type`            | string        | not null                       |
+| `sample_text`     | string        | not null                       |
+
 * has one `thumbnail` association from `ActiveStorage`
 
 ## `images`
+> More additional info of the element on your design that are images
+
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key          |
@@ -88,6 +122,8 @@
 * `images` will reference both `stock_photos` and `uploaded_images` via `imageable_id` and `imageable_type`
 
 ## `stockphotos`
+> Stores entries of stockphotos to choose from, not using Active Storage for image hostings with AWS
+
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key          |
@@ -99,6 +135,8 @@
 | `height`          | float         | not null                       |
 
 ## `uploaded_images`
+> Stores additional info of the Active Storage managed image library
+
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key          |
@@ -114,7 +152,11 @@
 * has one `image` association from `ActiveStorage`
 * has one `thumbnail` association from `ActiveStorage`
 
+---
+
 ## `folders`
+> Folder entries to organize designs
+
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key          |
@@ -124,8 +166,11 @@
 | `updated_at`      | datetime      | not null                       |
 
 * `owner_id` references `users`
+* index on `[name, owner_id], unique: true`
 
 ## `tags`
+> Design tags examples: poster, fb_cover, buisness_card... Stockphoto tags examples: nature, portrait, food. (Do I need to seperate design/stockphoto tags, would sql query times be different?)
+
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key          |
@@ -133,6 +178,8 @@
 | `design`          | boolean       | not null                       |
 
 ## `tag_connections`
+> Polymorphic joins table that associates tags and designs/stockphotos
+
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key          |
@@ -144,6 +191,8 @@
 * `tag_connections` will reference both `designs` and `stockphotos` via `taggable_id` and `taggable_type`
 
 ## `likes`
+> Polymorphic joins table that associates users and designs/stockphotos
+
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
 | `id`              | integer       | not null, primary key          |
