@@ -36,7 +36,7 @@
 
 * `creator_id` references `users`
 * index on `[title, user_id], unique: true`
-* `backgrounds` will reference both `images` and `shapes` via `bgable_id` and `bgable_type`
+* `designs` will reference both `images` and `shapes` via `bgable_id` and `bgable_type`
 * has one `thumbnail` association from `ActiveStorage`
 
 ---
@@ -53,7 +53,7 @@
 | `pos_x`           | float         | not null                       |
 | `pos_y`           | float         | not null                       |
 | `z_index`         | integer       | not null                       |
-| `transparency`    | integer       | not null                       |
+| `transparency`    | float         | not null                       |
 | `created_at`      | datetime      | not null                       |
 | `updated_at`      | datetime      | not null                       |
 
@@ -91,6 +91,7 @@
 | `font_family`     | string        |                                |
 | `font_size`       | integer       | not null                       |
 | `font_weight`     | integer       | not null                       |
+| `text`            | text          | not null                       |
 | `color`           | string        |                                |
 
 ## `text_templates`
@@ -105,7 +106,7 @@
 * has one `thumbnail` association from `ActiveStorage`
 
 ## `images`
-> More additional info of the element on your design that are images
+> More additional info of the element on your design that are images(applies to both uploaded/stock images)
 
 | column name       | datatype      | details                        |
 | ------------- |:-------------:| -----:|
@@ -114,10 +115,8 @@
 | `imageable_type`  | string        | not null, indexed              |
 | `width`           | float         | not null                       |
 | `height`          | float         | not null                       |
-| `crop_top`        | float         |                                |
-| `crop_bottom`     | float         |                                |
-| `crop_left`       | float         |                                |
-| `crop_right`      | float         |                                |
+| `crop_x`          | float         |                                |
+| `crop_y`          | float         |                                |
 
 * `images` will reference both `stock_photos` and `uploaded_images` via `imageable_id` and `imageable_type`
 
