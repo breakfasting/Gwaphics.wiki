@@ -14,7 +14,7 @@ Frontend routes defined in `App` will render the following components in (Main C
   * `AuthForm` - Either signin or signup
   * `Splash`
 
-* `/` (When Loggedin)
+* `/` (When user logged in)
   * `SideNav`
   * `CategoryIndex`
     * `SearchForm`
