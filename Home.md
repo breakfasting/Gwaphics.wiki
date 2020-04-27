@@ -7,4 +7,4 @@ Welcome to the Graphix wiki!
 * [Schema](https://github.com/breakfasting/Graphix/wiki/Schema)
 * [Sample State](https://github.com/breakfasting/Graphix/wiki/Sample-State)
 * [Backend Routes](https://github.com/breakfasting/Graphix/wiki/Backend-Routes)
-* [Frontend Routes]()
+* [Frontend Routes](https://github.com/breakfasting/Graphix/wiki/Frontend-Routes)
