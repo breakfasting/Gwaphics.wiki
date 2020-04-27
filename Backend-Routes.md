@@ -24,8 +24,10 @@
 ### `elements`
 
 * `GET /api/designs/:design_id/elements` - Get all elements on this design
-* (Refactor Schema do handle many to many, is `elements` the joins table?)
-* (Shapes, text, uploaded_images, stock_images hava their own API)
+* `GET /api/elements/:id` - Get all properties on the element (joins)
+* `POST /api/elements` - Create an element (could it post to mutilple tables with one controller?)
+* `PATCH /api/elements/:id` - Update an element
+* `DELETE /api/elements/:id` - Delete an element
 
 ### `likes`
 
@@ -39,12 +41,12 @@
 
 ### `tag_connections`
 
-* `POST /api/designs/:design_id/tags` - Add a tag to design
+* `POST /api/tags` - Add tag to a design
 * `DELETE /api/tags/:id` - Remove tag
 
 ### `folders`
 
 * `GET /api/folders` - Get folders for currentUser
-
-## QUESTIONS
-do I store all static data(not available for CRUD) in the backend? 
+* `POST /api/folders` - Create a new folder
+* `PATCH /api/folders/:id` - Rename a folder
+* `DELETE /api/folders/:id` - Remove folder
