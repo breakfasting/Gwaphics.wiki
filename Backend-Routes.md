@@ -39,7 +39,7 @@
 ### `uploaded_images`
 
 * `GET /api/uploaded_images` - Get all uploaded images for current user
-* `GET /api/uploaded_images/:id` - Get more info on a specific image, tags association, recommended association
+* `GET /api/uploaded_images/:id` - Get more info on a specific image
 * `POST /api/uploaded_images` - Upload a new image
 * `PATCH /api/uploaded_images/:id` - Update metadata for a specific image
 * `DELETE /api/uploaded_images/:id` - Remove a specific image
