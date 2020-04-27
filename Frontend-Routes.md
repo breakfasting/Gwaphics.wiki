@@ -11,8 +11,8 @@ Components are organized as follows:
 Frontend routes defined in `App` will render the following components in (Main Component):
 
 * `/`
- * `AuthForm` - Either signin or signup
- * `Splash`
+  * `AuthForm` - Either signin or signup
+  * `Splash`
 
 * `/`
   * `SideNav`
