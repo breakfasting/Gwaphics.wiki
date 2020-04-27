@@ -234,3 +234,5 @@
     }
 }
 ```
+
+> Do I want to simulate a single user's state when logged in ?
