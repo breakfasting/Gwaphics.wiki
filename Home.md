@@ -1,6 +1,6 @@
 Welcome to the Graphix wiki!
 
-[Live Demo (placeholder)](https://www.heroku.com/)
+[Live Demo](https://graphix-app.herokuapp.com/)
 
 # Design Documents
 * [MVP List](https://github.com/breakfasting/Graphix/wiki/MVP-List)
