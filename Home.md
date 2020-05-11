@@ -1,7 +1,6 @@
 Welcome to the Gwaphics wiki!
 
 [Live Demo](https://gwaphics.herokuapp.com/)
-> Screenshots do not work on live
 
 # Design Documents
 * [MVP List](https://github.com/breakfasting/Gwaphics/wiki/MVP-List)
