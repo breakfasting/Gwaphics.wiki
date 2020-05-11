@@ -18,9 +18,10 @@ Gwaphics, a [Canva](https://www.canva.com/) clone, is an online graphical design
 * BONUS: Users may change the positioning of elements or resize them via drag & drop
 * BONUS: Undo history, Cropping Images, Changing Z-index, Text combinations and grouping elements
 
-### 4. Folders and Tags (05/04/2020, 1 day)
+### 4. Folders (05/04/2020, 1 day)
 * Users can create, rename, delete folders
 * Users can move designs within folders
+* Users can move designs to trash to then permanently delete
 * BONUS: Users can tag designs/remove tags from designs
 
 ### 5. Photos and Icons (05/06/2020, 2 days)
